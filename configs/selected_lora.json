@@ -1,0 +1,22 @@
+{
+    "model_type": "base",
+    "lora_dir": "checkpoints/outpaint_r16/checkpoint-750",
+    "lora_scale": 0.8,
+    "checkpoint_step": 750,
+    "resolution": 512,
+    "rank": 16,
+    "alpha": 16,
+    "train_seed": 42,
+    "validation_seed": 101,
+    "validation_samples": 20,
+    "validation_metrics": {
+        "keep_psnr": 32.103708,
+        "keep_ssim": 0.901922,
+        "keep_lpips": 0.021711,
+        "extend_lpips": 0.456136,
+        "displacement_px": 0.058529,
+        "raw_seam": 0.036441,
+        "composite_seam": 0.042785,
+        "success_rate": 1.0
+    }
+}

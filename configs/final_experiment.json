@@ -1,0 +1,25 @@
+{
+    "model_type": "base",
+    "resolution": 512,
+    "steps": 50,
+    "guidance_scale": 3.5,
+    "seed": 101,
+    "lora_dir": "checkpoints/outpaint_r16/checkpoint-750",
+    "lora_scale": 0.8,
+    "checkpoint_step": 750,
+    "latent_constraint": {
+        "enabled": false,
+        "strength": 0
+    },
+    "boundary_harmonization": {
+        "method": "adaptive",
+        "min_width": 8,
+        "max_width": 32,
+        "gaussian_sigma": 4.0,
+        "temperature": 0.06,
+        "transition_distance": 4,
+        "taper": "cosine"
+    },
+    "test_manifest": "data/manifests/test_512.jsonl",
+    "test_samples": 200
+}

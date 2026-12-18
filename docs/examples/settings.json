@@ -1,0 +1,55 @@
+{
+  "actual_padding": {
+    "left": 0,
+    "top": 0,
+    "right": 128,
+    "bottom": 0
+  },
+  "keep_bbox": [
+    0,
+    0,
+    512,
+    384
+  ],
+  "canvas_size": [
+    640,
+    384
+  ],
+  "model_canvas_size": [
+    640,
+    384
+  ],
+  "model_crop_box": [
+    0,
+    0,
+    640,
+    384
+  ],
+  "seed": 101,
+  "steps": 50,
+  "lora_scale": 0.8,
+  "exact_preservation": true,
+  "model_type": "base",
+  "checkpoint_step": 750,
+  "guidance_scale": 3.5,
+  "boundary_harmonization": {
+    "method": "adaptive",
+    "min_width": 8,
+    "max_width": 32,
+    "gaussian_sigma": 4.0,
+    "temperature": 0.06,
+    "transition_distance": 4,
+    "taper": "cosine"
+  },
+  "prompt": "Outpaint <ref_image_0> by replacing the solid gray areas with a seamless continuation of the scene. Preserve the existing content, composition, scale, lighting and perspective.",
+  "input_size": [
+    512,
+    384
+  ],
+  "detail_bbox": [
+    448,
+    144,
+    576,
+    240
+  ]
+}

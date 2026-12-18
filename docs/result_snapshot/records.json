@@ -1,0 +1,113 @@
+[
+  {
+    "case": "right16",
+    "input_size": [
+      384,
+      512
+    ],
+    "padding": [
+      0,
+      0,
+      16,
+      0
+    ],
+    "prompt": "Outpaint <ref_image_0> by replacing the solid gray areas with a seamless continuation of the scene. Preserve the existing content, composition, scale, lighting and perspective.",
+    "seed": 101,
+    "uploaded_size": [
+      384,
+      512
+    ],
+    "retained_image_size": [
+      384,
+      512
+    ],
+    "resized": false,
+    "canvas_size": [
+      400,
+      512
+    ],
+    "actual_padding": {
+      "left": 0,
+      "top": 0,
+      "right": 16,
+      "bottom": 0
+    },
+    "keep_bbox": [
+      0,
+      0,
+      384,
+      512
+    ],
+    "inference_seconds": 37.79425491101574,
+    "reference_seconds": 0.0,
+    "peak_allocated_gb": 19.77746057510376,
+    "peak_reserved_gb": 20.79296875,
+    "constraint_active_steps": 0,
+    "constraint_max_strength": 0.0,
+    "constraint_mean_strength": 0.0,
+    "steps": 50,
+    "lora_scale": 0.8,
+    "exact_preservation": true,
+    "changed_extension_ratio": 0.9237060546875,
+    "paste_seconds": 0.01277730509173125,
+    "rabh_seconds": 0.076944082044065,
+    "status": "success",
+    "wall_seconds": 44.90127629600465
+  },
+  {
+    "case": "repeat_right16",
+    "input_size": [
+      384,
+      512
+    ],
+    "padding": [
+      0,
+      0,
+      16,
+      0
+    ],
+    "prompt": "Outpaint <ref_image_0> by replacing the solid gray areas with a seamless continuation of the scene. Preserve the existing content, composition, scale, lighting and perspective.",
+    "seed": 101,
+    "uploaded_size": [
+      384,
+      512
+    ],
+    "retained_image_size": [
+      384,
+      512
+    ],
+    "resized": false,
+    "canvas_size": [
+      400,
+      512
+    ],
+    "actual_padding": {
+      "left": 0,
+      "top": 0,
+      "right": 16,
+      "bottom": 0
+    },
+    "keep_bbox": [
+      0,
+      0,
+      384,
+      512
+    ],
+    "inference_seconds": 33.77306354907341,
+    "reference_seconds": 0.0,
+    "peak_allocated_gb": 19.778868198394775,
+    "peak_reserved_gb": 20.798828125,
+    "constraint_active_steps": 0,
+    "constraint_max_strength": 0.0,
+    "constraint_mean_strength": 0.0,
+    "steps": 50,
+    "lora_scale": 0.8,
+    "exact_preservation": true,
+    "changed_extension_ratio": 0.9237060546875,
+    "paste_seconds": 0.012345249997451901,
+    "rabh_seconds": 0.07438863907009363,
+    "status": "success",
+    "wall_seconds": 34.05136153509375,
+    "repeat_raw_mae_0_255": 0.0
+  }
+]

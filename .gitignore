@@ -1,0 +1,61 @@
+
+# Model weights
+/models
+/checkpoints
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Dataset files
+/data/raw
+/data/processed
+data/hf_smoke/
+data/hf_outpaint/
+*.parquet
+
+# Generated artifacts
+outputs/
+logs/
+docs/source_backups/
+
+# Third-party source
+/third_party
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.token
+
+# Archives
+*.zip
+*.tar.gz
+
+# Editor and OS
+.vscode/
+.DS_Store
+
+# Local reports include per-image outputs and blind-review keys.
+/reports/
+/evaluation/results_*.csv
+/data/experiments/
+/data/manifests/reserved_val_ids.txt
+__MACOSX/
+._*
+.idea/
+*.orig
+*.rej
+*.swp
+*.bak
+*.log
+!/docs/result_snapshot/release_integrity.log

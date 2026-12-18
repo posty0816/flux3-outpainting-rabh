@@ -1,0 +1,69 @@
+diff --git a/examples/dreambooth/train_dreambooth_lora_flux3_klein_img2img.py b/examples/dreambooth/train_dreambooth_lora_flux3_klein_img2img.py
+index 66d6677fb..660256492 100644
+--- a/examples/dreambooth/train_dreambooth_lora_flux3_klein_img2img.py
++++ b/examples/dreambooth/train_dreambooth_lora_flux3_klein_img2img.py
+@@ -347,7 +347,7 @@ def make_validation_pipeline(args, transformer, weight_dtype, device):
+         args.pretrained_model_name_or_path, subfolder="text_encoder", revision=args.revision, torch_dtype=weight_dtype
+     )
+     tokenizer = AutoProcessor.from_pretrained(
+-        args.pretrained_model_name_or_path, subfolder="tokenizer", revision=args.revision
++        args.pretrained_model_name_or_path, subfolder="text_encoder", revision=args.revision
+     )
+     scheduler = FlowMatchEulerDiscreteScheduler(shift=FLOW_SHIFT, use_dynamic_shifting=False)
+     pipeline = Flux3AutoBlocks().init_pipeline()
+@@ -1229,7 +1229,7 @@ def main(args):
+     # Load the tokenizers
+     tokenizer = AutoProcessor.from_pretrained(
+         args.pretrained_model_name_or_path,
+-        subfolder="tokenizer",
++        subfolder="text_encoder",
+         revision=args.revision,
+     )
+ 
+@@ -1653,11 +1653,11 @@ def main(args):
+                         batch["pixel_values"] = batch["pixel_values"].to(
+                             accelerator.device, non_blocking=True, dtype=vae.dtype
+                         )
+-                        latents_cache.append(vae.encode(batch["pixel_values"]).latent_dist)
++                        latents_cache.append(vae.encode(batch["pixel_values"]).latent_dist.mode().detach().cpu())
+                         batch["cond_pixel_values"] = batch["cond_pixel_values"].to(
+                             accelerator.device, non_blocking=True, dtype=vae.dtype
+                         )
+-                        cond_latents_cache.append(vae.encode(batch["cond_pixel_values"]).latent_dist)
++                        cond_latents_cache.append(vae.encode(batch["cond_pixel_values"]).latent_dist.mode().detach().cpu())
+                 if train_dataset.custom_instance_prompts:
+                     if args.fsdp_text_encoder:
+                         prompt_embeds, text_ids = compute_text_embeddings(batch["prompts"], text_encoder, tokenizer)
+@@ -1666,8 +1666,8 @@ def main(args):
+                             prompt_embeds, text_ids = compute_text_embeddings(
+                                 batch["prompts"], text_encoder, tokenizer
+                             )
+-                    prompt_embeds_cache.append(prompt_embeds)
+-                    text_ids_cache.append(text_ids)
++                    prompt_embeds_cache.append(prompt_embeds.detach().cpu())
++                    text_ids_cache.append(text_ids.detach().cpu())
+ 
+     # Caption dropout replaces the instruction with the empty prompt for a fraction of samples (the conditioning
+     # image is kept). FLUX.3 pads each prompt to its own window (a multiple of TEXT_PAD_MULTIPLE) and the transformer
+@@ -1813,8 +1813,8 @@ def main(args):
+ 
+             with accelerator.accumulate(models_to_accumulate):
+                 if train_dataset.custom_instance_prompts:
+-                    prompt_embeds = prompt_embeds_cache[step]
+-                    text_ids = text_ids_cache[step]
++                    prompt_embeds = prompt_embeds_cache[step].to(device=accelerator.device, non_blocking=True)
++                    text_ids = text_ids_cache[step].to(device=accelerator.device, non_blocking=True)
+                 else:
+                     num_repeat_elements = len(prompts)
+                     prompt_embeds = prompt_embeds.repeat(num_repeat_elements, 1, 1)
+@@ -1836,8 +1836,8 @@ def main(args):
+ 
+                 # Convert images to latent space
+                 if args.cache_latents:
+-                    model_input = latents_cache[step].mode()
+-                    cond_model_input = cond_latents_cache[step].mode()
++                    model_input = latents_cache[step].to(device=accelerator.device, non_blocking=True)
++                    cond_model_input = cond_latents_cache[step].to(device=accelerator.device, non_blocking=True)
+                 else:
+                     with offload_models(vae, device=accelerator.device, offload=args.offload):
+                         pixel_values = batch["pixel_values"].to(device=accelerator.device, dtype=vae.dtype)

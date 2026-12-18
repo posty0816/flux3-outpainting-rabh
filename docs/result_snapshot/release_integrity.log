@@ -1,0 +1,3 @@
+[PASS] base 200 raw and 1000 postprocessed images checked
+[PASS] lora 200 raw and 1000 postprocessed images checked
+[PASS] 2000 final images checked. No new inference.
